@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahore Smog Dashboard</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+
+  <!-- Top: AQI Status Bar -->
+  <header>
+    <aside id="aqiStatus" class="alert text-center text-white" role="alert">
+      AQI: 410 — Hazardous
+    </aside>
+  </header>
+
+  <!-- Middle: Three Cards -->
+  <section class="row text-center my-4">
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Mask Required?</h5>
+          <p class="card-text">Yes 😷</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">School Open?</h5>
+          <p class="card-text">No 🚫</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Visibility Level</h5>
+          <p class="card-text">Poor 🌫️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom: Health Advice -->
+  <article class="alert alert-warning">
+    <h5>Health Advice</h5>
+    <ul>
+      <li>Stay indoors as much as possible.</li>
+      <li>Wear a proper N95 mask if going outside.</li>
+      <li>Keep windows closed and use air purifiers.</li>
+      <li>Avoid strenuous outdoor activity.</li>
+    </ul>
+  </article>
+
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Dynamic AQI color logic
+  const aqi = 410; // Example AQI value
+  const statusBar = document.getElementById('aqiStatus');
+
+  if(aqi >= 400){
+    statusBar.classList.add('bg-danger');
+    statusBar.textContent = `AQI: ${aqi} — Hazardous`;
+  } else if(aqi < 100){
+    statusBar.classList.add('bg-success');
+    statusBar.textContent = `AQI: ${aqi} — Safe`;
+  } else {
+    statusBar.classList.add('bg-warning');
+    statusBar.textContent = `AQI: ${aqi} — Unhealthy`;
+  }
+</script>
+
+</body>
+</html>
